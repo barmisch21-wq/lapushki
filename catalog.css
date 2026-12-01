@@ -54,19 +54,21 @@
   line-height: 1.07;
 }
 .catalog-tab[aria-current] { border-color: var(--lake); background: var(--leaf); }
-.catalog-tab img { width: 41px; height: 34px; object-fit: contain; }
+.catalog-tab img { flex-shrink: 0; width: 41px; height: 34px; object-fit: contain; }
+.catalog-tab span { min-width: 0; overflow-wrap: break-word; }
 .catalog-grid {
   display: grid;
   grid-template-columns: repeat(3,minmax(0,1fr));
   gap: 12px;
 }
 .catalog-card {
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
+  display: grid;
+  grid-template-rows: auto 1fr;
+  justify-items: center;
   align-items: center;
   gap: 7px;
   min-height: 155px;
+  min-width: 0;
   padding: 8px 6px;
   border: 2px solid #fff9e6;
   border-radius: 20px;
@@ -77,11 +79,18 @@
   font-size: clamp(16px,2.1vw,22px);
   line-height: 1.15;
 }
-.catalog-art { display: grid; place-items: center; width: min(94%, 176px); height: clamp(82px, 15vw, 130px); }
-.catalog-art img, .topic-cover img, .lesson-art > img, .lesson-example img {
+.catalog-card > strong, .lesson-picture > strong {
   display: block;
   max-width: 100%;
-  max-height: 100%;
+  overflow-wrap: break-word;
+}
+.catalog-art { width: 100%; max-width: 176px; height: clamp(88px, 15vw, 130px); }
+/* Give pictures a definite height inside their own space above the caption. */
+.catalog-art, .topic-cover, .lesson-art, .lesson-example { position: relative; overflow: hidden; }
+.catalog-art > img, .topic-cover > img, .lesson-visual > img, .lesson-example > img {
+  display: block;
+  position: absolute;
+  inset: 0;
   width: 100%;
   height: 100%;
   object-fit: contain;
@@ -96,11 +105,11 @@
 .lesson-header h1 { font-size: clamp(26px, 5vw, 48px); line-height: 1.03; letter-spacing: -.05em; }
 .topic-cover {
   height: clamp(135px, 27vw, 236px);
-  padding: 12px;
   margin-bottom: 12px;
   border-radius: 24px;
   background: var(--word-tile, var(--white));
 }
+.topic-cover > img { padding: 12px; }
 .mode-picks { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 10px; }
 .mode-card {
   display: flex;
@@ -129,7 +138,7 @@
 .mode-card strong { display: block; font-size: clamp(15px,2.8vw,22px); }
 .mode-card small { display: block; margin-top: 4px; font-size: 13px; font-weight: 650; }
 .legacy-link { margin-top: 13px; background: var(--white); color: var(--ink); border: 1px solid var(--line); }
-.lesson-tabs { display: flex; gap: 7px; margin-bottom: 12px; }
+.lesson-tabs { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 12px; }
 .lesson-tab {
   display: grid;
   place-items: center;
@@ -157,9 +166,9 @@
 }
 .lesson-find .lesson-board { grid-template-columns: repeat(2,minmax(0,1fr)); }
 .lesson-picture {
-  display: grid;
-  grid-template-rows: 1fr auto;
-  align-items: end;
+  -webkit-appearance: none;
+  appearance: none;
+  display: block;
   min-height: 135px;
   min-width: 0;
   padding: 7px 5px;
@@ -171,32 +180,37 @@
   font-size: clamp(14px,1.9vw,19px);
   line-height: 1.17;
 }
-.lesson-picture > strong { padding-top: 5px; }
+.lesson-picture > strong { margin-top: 5px; }
 .lesson-art {
-  display: grid;
-  justify-items: center;
-  align-items: end;
+  --object-height: clamp(96px, 16vw, 138px);
+  display: block;
   width: 100%;
-  height: clamp(78px, 14vw, 130px);
+  height: var(--object-height);
 }
-.lesson-find .lesson-art { height: clamp(110px, 22vw, 202px); }
+.lesson-find .lesson-art { --object-height: clamp(116px, 22vw, 202px); }
+.lesson-visual {
+  position: absolute;
+  inset: 9% 8%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
 .lesson-picture.selected-card { border-color: #c39051; }
 .lesson-picture.correct-card { border-color: var(--lake); background: #f1f8d9; }
 .lesson-question, .lesson-feedback { margin: 8px 0; text-align: center; font-weight: 850; }
 .lesson-question { font-size: clamp(22px,4vw,34px); }
 .lesson-feedback { min-height: 1.55em; font-size: clamp(16px,2.7vw,22px); }
-.lesson-example { height: clamp(58px, 11vw, 100px); width: 130px; margin: 0 auto 9px; }
+.lesson-example { height: clamp(58px, 11vw, 100px); width: 130px; max-width: 100%; margin: 0 auto 9px; }
 .lesson-actions { margin-top: 5px; }
 .lesson-actions button { min-width: 118px; }
 .lesson .victory h2 { font-size: clamp(27px,5vw,40px); }
 .lesson-offscreen { margin: 5px 0 0; text-align: center; font-weight: 650; }
-.lesson-art .figure { --shape-size: clamp(49px, 10vw, 101px); align-self: center; }
-.learn-digit { align-self: center; font-size: clamp(64px, 15vw, 148px); font-weight: 900; line-height: .9; color: var(--lake); }
+.lesson-art .figure { --shape-size: min(clamp(49px, 10vw, 101px), calc(var(--object-height) * .76)); }
+.learn-digit { font-size: min(clamp(64px, 15vw, 148px), calc(var(--object-height) * .84)); font-weight: 900; line-height: 1; color: var(--lake); }
 .learn-apples { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; width: 100%; gap: 4px; }
-.learn-apples img { width: 28%; max-width: 65px; height: auto; aspect-ratio: 1; object-fit: contain; }
+.learn-apples img { width: 28%; max-width: calc(var(--object-height) * .34); height: auto; }
 .learn-bubble {
-  align-self: center;
-  height: clamp(61px,13vw,135px);
+  height: min(clamp(61px, 13vw, 135px), calc(var(--object-height) * .7));
   aspect-ratio: 1;
   border: 2px solid #fff9;
   border-radius: 50%;
@@ -206,7 +220,7 @@
 .learn-bubble.red { --bubble-color: #ed8278; }
 .learn-bubble.blue { --bubble-color: #68b7dd; }
 .learn-bubble.yellow { --bubble-color: #efd265; }
-.lesson-moving .lesson-art { animation: card-lift .73s ease-in-out; transform-origin: 50% 94%; }
+.lesson-moving .lesson-visual { animation: card-lift .73s ease-in-out; transform-origin: 50% 94%; }
 @keyframes card-lift {
   26% { transform: translateY(-4%) scale(1.05); }
   60% { transform: scale(1.025,.97); }
@@ -255,11 +269,9 @@
 .expanded-scene { aspect-ratio: auto; min-height: 0; max-height: none; padding-top: 21px; gap: 9px; }
 .expanded-scene .animal { min-height: 116px; height: auto; }
 .expanded-scene .animal img { width: 100%; height: clamp(72px, 13vw, 126px); }
-.lesson-art { --object-height: clamp(78px, 14vw, 130px); height: var(--object-height); }
-.lesson-find .lesson-art { --object-height: clamp(110px, 22vw, 202px); height: var(--object-height); }
 .layered-object {
   position: relative;
-  width: min(100%, calc(var(--object-height) * var(--sprite-ratio)));
+  width: min(100%, calc(var(--object-height) * .82 * var(--sprite-ratio)));
   aspect-ratio: var(--sprite-ratio);
 }
 .layered-object > img { display: block; width: 100%; height: 100%; object-fit: fill; user-select: none; }
@@ -281,7 +293,7 @@
 .lesson-moving.animal-plane .vehicle-motion { animation: lift-plane 1.04s ease-in-out; }
 @keyframes propeller-spin { 19%, 76% { opacity: .8; transform: scaleY(.18); } 50% { opacity: .85; transform: scaleY(.95); } }
 [data-motion] .vehicle-motion > img, [data-motion] .woodpecker-motion > img { animation: none; }
-[data-motion="woodpecker"] .lesson-moving .lesson-art { animation: none; }
+[data-motion="woodpecker"] .lesson-moving .lesson-visual { animation: none; }
 .woodpecker-motion > .bird-rest, .woodpecker-motion > .bird-head { position: absolute; inset: 0; opacity: 0; pointer-events: none; }
 .lesson-moving .woodpecker-motion > img:first-child { opacity: 0; }
 .lesson-moving .woodpecker-motion > .bird-rest, .lesson-moving .woodpecker-motion > .bird-head { opacity: 1; }

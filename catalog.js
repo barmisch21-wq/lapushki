@@ -132,8 +132,8 @@ const Catalog = (function () {
         const feedback = selected ? (lesson.correct ? ' correct-card' : ' selected-card') : hinted ? ' hinted-card' : '';
         return '<button type="button" class="lesson-picture animal-' + id + feedback +
           '" data-catalog="' + action + '" data-lesson-item="' + id + '" aria-label="' + label + '"' +
-          (lesson.correct ? ' disabled' : '') + '><span class="lesson-art">' + movingArt(id) +
-          '</span><strong>' + label + '</strong></button>';
+          (lesson.correct ? ' disabled' : '') + '><span class="lesson-art"><span class="lesson-visual">' + movingArt(id) +
+          '</span></span><strong>' + label + '</strong></button>';
       }).join("") + '</div>';
   }
 
