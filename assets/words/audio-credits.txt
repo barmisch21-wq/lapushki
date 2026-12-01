@@ -1,0 +1,42 @@
+Источники звуков в «Лапушках»
+
+Мычание — Secretlondon, «Mudchute cow 1.ogg».
+https://commons.wikimedia.org/wiki/File:Mudchute_cow_1.ogg
+Лицензия CC BY-SA 3.0: https://creativecommons.org/licenses/by-sa/3.0/
+Запись сокращена, громкость изменена, после неё добавлено название животного.
+Версия «voice/cow.mp3» распространяется под CC BY-SA 3.0.
+
+Блеяние — earthcalling, «Sheep bleating.ogg» (общественное достояние).
+https://commons.wikimedia.org/wiki/File:Sheep_bleating.ogg
+
+Кудахтанье — BigSoundBank, «Annoyed Hen» (CC0 1.0).
+https://bigsoundbank.com/annoyed-hen-s0453.html
+
+Кряканье — florianreichelt, «Sound of a Duck» (CC0 1.0).
+https://freesound.org/people/florianreichelt/sounds/448208/
+
+CC0 1.0: https://creativecommons.org/publicdomain/zero/1.0/
+
+
+Дополнительные звуки
+
+Лай — Sadiquecat, Dog bark 1 (CC0 1.0).
+https://freesound.org/people/Sadiquecat/sounds/850822/
+
+Мяуканье — skymary, cat meow short (CC0 1.0).
+https://freesound.org/people/skymary/sounds/412017/
+
+Хрюканье — qubodup, Pig Grunt (CC0 1.0).
+https://freesound.org/people/qubodup/sounds/442907/
+
+Гуси — Navadaux, Geese Honking (CC0 1.0).
+https://freesound.org/people/Navadaux/sounds/554039/
+
+Аплодисменты — Amada44, Sound Effects - Applause after a concert (CC0 1.0).
+https://commons.wikimedia.org/wiki/File:Sound_Effects_-_Applause_after_a_concert.ogg
+
+В задании «Кто как говорит?» звучит сокращённая версия записи Secretlondon
+«Mudchute cow 1.ogg» с вопросом диктора. Файл catalog/voice/call-cow.mp3
+распространяется под CC BY-SA 3.0.
+https://commons.wikimedia.org/wiki/File:Mudchute_cow_1.ogg
+https://creativecommons.org/licenses/by-sa/3.0/
