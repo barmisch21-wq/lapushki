@@ -86,6 +86,12 @@ const Catalog = (function () {
 
   function home(group) {
     const selected = group || groups[0];
+    const workshop = selected.id === "first"
+      ? ["speech", "bell", "Звуки и слова", "butter"]
+      : selected.id === "thinking" ? ["thinking", "kite", "Логика и внимание", "leaf"] : null;
+    const workshopCard = workshop ? '<a class="catalog-card ' + workshop[3] + '" href="./workshop/#' +
+      workshop[0] + '"><div class="catalog-art"><img src="./workshop/art/' + workshop[1] +
+      '.webp" alt="" draggable="false"></div><strong>' + workshop[2] + '</strong></a>' : "";
     const tabs = groups.map(function (entry) {
       return '<a class="catalog-tab" href="#catalog/' + entry.id + '"' +
         (entry.id === selected.id ? ' aria-current="true"' : '') + '>' +
@@ -99,7 +105,7 @@ const Catalog = (function () {
     return '<section class="catalog"><div class="catalog-banner"><div><h1 tabindex="-1">Выбери игру</h1>' +
       link("words", "Карта", "catalog-map-link") + '</div></div>' +
       '<nav class="catalog-tabs" aria-label="Каталог игр">' + tabs + '</nav>' +
-      '<nav class="catalog-grid" aria-label="' + selected.title + '">' + cards + '</nav>' +
+      '<nav class="catalog-grid" aria-label="' + selected.title + '">' + workshopCard + cards + '</nav>' +
       '<footer class="catalog-footer">' + link("parents", "Взрослым", "back") + '</footer></section>';
   }
 

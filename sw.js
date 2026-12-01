@@ -1,16 +1,24 @@
 "use strict";
 
-const cacheName = "lapushki-v10";
+const cacheName = "lapushki-v11";
 const milaPath = new URL("./3d/", self.location.href).pathname;
+const workshopPath = new URL("./workshop/", self.location.href).pathname;
 const shell = [
   "./", "./index.html", "./style.css?v=8", "./game.js?v=9", "./manifest.webmanifest",
-  "./first-words.css?v=9", "./first-words.js?v=9", "./catalog.css?v=7", "./catalog.js?v=10",
+  "./first-words.css?v=9", "./first-words.js?v=9", "./catalog.css?v=7", "./catalog.js?v=11",
   "./curriculum.js?v=9", "./transport-parts.js?v=9",
   "./assets/otter.jpg", "./assets/icon-180.png", "./assets/icon-192.png", "./assets/icon-512.png",
   "./assets/speech.png", "./assets/counting.png", "./assets/shapes.png", "./assets/memory.png",
   "./assets/celebration.mp3?v=3", "./3d/", "./3d/style.css?v=1", "./3d/play.js?v=1",
   "./3d/scene.js?v=1", "./3d/poster.webp", "./3d/mila.glb"
 ];
+const workshop = ["./workshop/", "./workshop/style.css?v=1", "./workshop/workshop.js?v=1",
+  "./workshop/views.js?v=1", "./workshop/lessons.js?v=1"].concat(
+  ["room", "bell", "can", "door", "kite", "boat", "flower"].map(function (id) { return "./workshop/art/" + id + ".webp"; }),
+  ["ask-knock", "ask-bell", "ask-drop", "ask-bounce", "ask-give", "ask-roll", "ask-more", "give", "roll", "more",
+    "size", "small", "big", "puzzle", "kite", "boat", "flower", "retry", "knock", "bell", "drop", "bounce"
+  ].map(function (id) { return "./workshop/voice/" + id + ".mp3"; })
+);
 const clips = [
   "word-0", "word-1", "word-2", "word-3", "word-4", "word-5", "word-6", "word-7", "word-8", "word-9", "counting",
   "circle", "triangle", "square", "diamond", "star", "memory", "correct", "retry", "pair", "finish"
@@ -67,7 +75,7 @@ async function cacheFiles(cache, files) {
 
 self.addEventListener("install", function (event) {
   event.waitUntil(caches.open(cacheName).then(function (cache) {
-    return cacheFiles(cache, shell.concat(clips, wordsPictures, wordsVoice, catalogAssets, ["./assets/words/pop.mp3?v=4"]));
+    return cacheFiles(cache, shell.concat(clips, wordsPictures, wordsVoice, catalogAssets, workshop, ["./assets/words/pop.mp3?v=4"]));
   }).then(function () { return self.skipWaiting(); }));
 });
 
@@ -109,6 +117,7 @@ self.addEventListener("fetch", function (event) {
       } catch (error) {
         const pathname = new URL(request.url).pathname;
         if (pathname === milaPath || pathname === milaPath + "index.html") return cache.match("./3d/");
+        if (pathname === workshopPath || pathname === workshopPath + "index.html") return cache.match("./workshop/");
         return cache.match("./index.html");
       }
     }
