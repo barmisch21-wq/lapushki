@@ -57,7 +57,8 @@ sound.addEventListener("click", () => {
 
 function audio(id) {
   if (!soundOn) return;
-  narrator.src = id === "celebrate" ? "../assets/celebration.mp3?v=3" : "./voice/" + id + ".mp3";
+  const effects = { celebrate:"../assets/celebration.mp3?v=3", click:"../assets/words/pop.mp3?v=4" };
+  narrator.src = effects[id] || "./voice/" + id + ".mp3";
   narrator.play().catch(() => {});
 }
 
@@ -82,8 +83,15 @@ function draw(focus = false) {
 }
 
 function cancelDrag() {
-  drag?.ghost?.remove();
+  releaseDrag()?.ghost?.remove();
+}
+
+function releaseDrag() {
+  const moving = drag;
   drag = null;
+  moving?.source.classList.remove("dragging");
+  moving?.target?.classList.remove("drop-ready");
+  return moving;
 }
 
 function openPage(key, withPrompt = false) {
@@ -255,7 +263,7 @@ async function place(id, target, ghost) {
   const round = current();
   const finished = state.placed.size + 1 === (page === "size" ? 2 : round.cuts.length - 1);
   if (page === "size") audio(id);
-  else if (finished) audio(round.art);
+  else audio(finished ? round.art : "click");
   await glide(ghost || ghostFrom(source), target.getBoundingClientRect());
   if (state !== playing) return;
   state.busy = false;
@@ -321,7 +329,7 @@ app.addEventListener("click", event => {
 app.addEventListener("pointerdown", event => {
   const piece = event.target.closest("[data-piece]");
   if (!piece || piece.disabled || state.busy || drag || event.button !== 0) return;
-  drag = { id:event.pointerId, source:piece, x:event.clientX, y:event.clientY, ghost:null };
+  drag = { id:event.pointerId, source:piece, x:event.clientX, y:event.clientY, ghost:null, target:null };
   piece.setPointerCapture(event.pointerId);
 });
 
@@ -329,14 +337,24 @@ app.addEventListener("pointermove", event => {
   if (!drag || drag.id !== event.pointerId) return;
   const dx = event.clientX - drag.x;
   const dy = event.clientY - drag.y;
-  if (!drag.ghost && Math.hypot(dx, dy) > 8) drag.ghost = ghostFrom(drag.source);
-  if (drag.ghost) drag.ghost.style.transform = "translate(" + dx + "px," + dy + "px)";
+  if (!drag.ghost && Math.hypot(dx, dy) > 8) {
+    drag.ghost = ghostFrom(drag.source);
+    drag.source.classList.add("dragging");
+  }
+  if (!drag.ghost) return;
+  drag.ghost.style.transform = "translate(" + dx + "px," + dy + "px)";
+  const over = document.elementFromPoint(event.clientX, event.clientY)?.closest("[data-target]");
+  const target = over && !over.disabled && over.dataset.target === drag.source.dataset.piece ? over : null;
+  if (target !== drag.target) {
+    drag.target?.classList.remove("drop-ready");
+    target?.classList.add("drop-ready");
+    drag.target = target;
+  }
 });
 
 app.addEventListener("pointerup", event => {
   if (!drag || drag.id !== event.pointerId) return;
-  const { source, ghost } = drag;
-  drag = null;
+  const { source, ghost } = releaseDrag();
   if (!ghost) return;
   suppressClick = performance.now() + 240;
   const target = document.elementFromPoint(event.clientX, event.clientY)?.closest("[data-target]");

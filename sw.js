@@ -1,6 +1,6 @@
 "use strict";
 
-const cacheName = "lapushki-v11";
+const cacheName = "lapushki-v12";
 const milaPath = new URL("./3d/", self.location.href).pathname;
 const workshopPath = new URL("./workshop/", self.location.href).pathname;
 const shell = [
@@ -12,7 +12,7 @@ const shell = [
   "./assets/celebration.mp3?v=3", "./3d/", "./3d/style.css?v=1", "./3d/play.js?v=1",
   "./3d/scene.js?v=1", "./3d/poster.webp", "./3d/mila.glb"
 ];
-const workshop = ["./workshop/", "./workshop/style.css?v=1", "./workshop/workshop.js?v=1",
+const workshop = ["./workshop/", "./workshop/style.css?v=2", "./workshop/workshop.js?v=2",
   "./workshop/views.js?v=1", "./workshop/lessons.js?v=1"].concat(
   ["room", "bell", "can", "door", "kite", "boat", "flower"].map(function (id) { return "./workshop/art/" + id + ".webp"; }),
   ["ask-knock", "ask-bell", "ask-drop", "ask-bounce", "ask-give", "ask-roll", "ask-more", "give", "roll", "more",
