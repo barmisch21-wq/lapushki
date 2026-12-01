@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#faf4e8">
+  <title>Мила · Лапушки</title>
+  <link rel="icon" href="../assets/icon-192.png">
+  <link rel="stylesheet" href="./style.css?v=1">
+  <script type="module" src="./play.js?v=1"></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="../" aria-label="Лапушки, все игры"><span aria-hidden="true">✦</span>Лапушки</a>
+    <div class="top-actions">
+      <a class="back" href="../#pick/words-children">‹ К разделу «Дети»</a>
+      <button id="sound" class="sound" type="button" aria-label="Звук" aria-pressed="true">♪</button>
+    </div>
+  </header>
+  <main>
+    <h1>Знакомься с Милой</h1>
+    <p class="intro">Коснись Милы или выбери слово.</p>
+    <div class="lesson">
+      <div id="stage" class="stage" data-mode="illustration">
+        <img class="poster" src="./poster.webp" alt="Мила в игровой комнате, в зелёном сарафане и с цветком в волосах." width="1000" height="760">
+        <canvas id="canvas" aria-label="Мила в 3D. Коснись части тела или выбери одно из слов."></canvas>
+        <span id="mode" class="mode">Иллюстрация</span>
+        <span id="marker" class="marker" aria-hidden="true" hidden></span>
+      </div>
+      <section class="controls" aria-label="Части тела">
+        <p id="caption" class="caption" aria-live="polite">Что покажем?</p>
+        <div class="parts">
+          <button type="button" data-part="head"><span class="part-art" aria-hidden="true"></span>Голова</button>
+          <button type="button" data-part="eye"><span class="part-art" aria-hidden="true"></span>Глаз</button>
+          <button type="button" data-part="nose"><span class="part-art" aria-hidden="true"></span>Нос</button>
+          <button type="button" data-part="mouth"><span class="part-art" aria-hidden="true"></span>Рот</button>
+          <button type="button" data-part="hand"><span class="part-art" aria-hidden="true"></span>Рука</button>
+          <button type="button" data-part="foot"><span class="part-art" aria-hidden="true"></span>Нога</button>
+        </div>
+        <button id="tour" class="tour" type="button" disabled><span aria-hidden="true"></span><b>Показать движения</b></button>
+      </section>
+    </div>
+  </main>
+</body>
+</html>

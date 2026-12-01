@@ -105,12 +105,15 @@ const Catalog = (function () {
 
   function pick(current) {
     const topic = topics[current.id];
+    const mila = current.id === "words-children"
+      ? '<div><a class="legacy-link" href="./3d/">Попробовать 3D с Милой</a></div>'
+      : "";
     return '<section class="lesson">' + title(topic.title, "catalog/" + current.group.id, "Каталог") +
       '<div class="topic-cover ' + topic.color + '">' + rawArt(topic.art) + '</div>' +
       '<nav class="mode-picks" aria-label="Режимы игры">' +
       link("learn/" + current.id, '<span class="mode-icon" aria-hidden="true">♪</span><span><strong>Познакомиться</strong><small>Коснись и послушай</small></span>', "mode-card mode-learn") +
       link("find/" + current.id, '<span class="mode-icon" aria-hidden="true">★</span><span><strong>Найди</strong><small>Выбери картинку</small></span>', "mode-card mode-find") +
-      '</nav>' + link(current.id, topic.legacy, "legacy-link") + '</section>';
+      '</nav>' + link(current.id, topic.legacy, "legacy-link") + mila + '</section>';
   }
 
   function tabs(current) {

@@ -1,13 +1,15 @@
 "use strict";
 
-const cacheName = "lapushki-v9";
+const cacheName = "lapushki-v10";
+const milaPath = new URL("./3d/", self.location.href).pathname;
 const shell = [
   "./", "./index.html", "./style.css?v=8", "./game.js?v=9", "./manifest.webmanifest",
-  "./first-words.css?v=9", "./first-words.js?v=9", "./catalog.css?v=7", "./catalog.js?v=8",
+  "./first-words.css?v=9", "./first-words.js?v=9", "./catalog.css?v=7", "./catalog.js?v=10",
   "./curriculum.js?v=9", "./transport-parts.js?v=9",
   "./assets/otter.jpg", "./assets/icon-180.png", "./assets/icon-192.png", "./assets/icon-512.png",
   "./assets/speech.png", "./assets/counting.png", "./assets/shapes.png", "./assets/memory.png",
-  "./assets/celebration.mp3?v=3"
+  "./assets/celebration.mp3?v=3", "./3d/", "./3d/style.css?v=1", "./3d/play.js?v=1",
+  "./3d/scene.js?v=1", "./3d/poster.webp", "./3d/mila.glb"
 ];
 const clips = [
   "word-0", "word-1", "word-2", "word-3", "word-4", "word-5", "word-6", "word-7", "word-8", "word-9", "counting",
@@ -105,6 +107,8 @@ self.addEventListener("fetch", function (event) {
       try {
         return await fetch(request);
       } catch (error) {
+        const pathname = new URL(request.url).pathname;
+        if (pathname === milaPath || pathname === milaPath + "index.html") return cache.match("./3d/");
         return cache.match("./index.html");
       }
     }

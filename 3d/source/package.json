@@ -1,0 +1,15 @@
+{
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "esbuild stage.js --bundle --format=esm --target=safari15 --minify --outfile=../scene.js",
+    "model": "blender -b --python-exit-code 1 --python mila.py && gltf-transform meshopt ../mila-raw.glb ../mila.glb --level medium && magick ../mila-poster.png -quality 87 ../poster.webp && rm ../mila-raw.glb ../mila-poster.png"
+  },
+  "dependencies": {
+    "three": "0.187.0"
+  },
+  "devDependencies": {
+    "@gltf-transform/cli": "4.3.0",
+    "esbuild": "0.27.2"
+  }
+}
