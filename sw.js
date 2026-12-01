@@ -1,9 +1,9 @@
 "use strict";
 
-const cacheName = "lapushki-v7";
+const cacheName = "lapushki-v8";
 const shell = [
-  "./", "./index.html", "./style.css?v=4", "./game.js?v=6", "./manifest.webmanifest",
-  "./first-words.css?v=6", "./first-words.js?v=6", "./catalog.css?v=7", "./catalog.js?v=7", "./curriculum.js?v=6",
+  "./", "./index.html", "./style.css?v=8", "./game.js?v=8", "./manifest.webmanifest",
+  "./first-words.css?v=8", "./first-words.js?v=6", "./catalog.css?v=7", "./catalog.js?v=8", "./curriculum.js?v=6",
   "./assets/otter.jpg", "./assets/icon-180.png", "./assets/icon-192.png", "./assets/icon-512.png",
   "./assets/speech.png", "./assets/counting.png", "./assets/shapes.png", "./assets/memory.png",
   "./assets/celebration.mp3?v=3"

@@ -28,6 +28,7 @@ a { color: inherit; }
 button:focus, a:focus { outline: 3px solid #793c9d; outline-offset: 3px; }
 button:focus:not(:focus-visible), a:focus:not(:focus-visible) { outline: none; }
 h1, h2, p { margin: 0; }
+h1[tabindex="-1"]:focus { outline: none; }
 .shell {
   max-width: 1032px;
   margin: 0 auto;
@@ -210,7 +211,7 @@ h1, h2, p { margin: 0; }
   background: var(--tile);
   text-align: center;
 }
-.picture { font-size: 72px; line-height: 1.1; }
+.picture { display: block; width: min(100%, 164px); height: 114px; object-fit: contain; }
 .word { font-size: clamp(32px, 7vw, 52px); font-weight: 850; line-height: 1.1; letter-spacing: -.04em; }
 .phrase { font-size: 21px; font-weight: 650; }
 .actions { display: flex; flex-wrap: wrap; gap: 9px; margin-top: 12px; }
@@ -240,9 +241,9 @@ h1, h2, p { margin: 0; }
   width: fit-content;
   max-width: 100%;
   margin: auto;
-  font-size: clamp(38px, 10vw, 63px);
 }
-.apples span:only-child { grid-column: 2; }
+.quiz-apple { width: clamp(38px, 10vw, 63px); aspect-ratio: 1; object-fit: contain; }
+.quiz-apple:only-child { grid-column: 2; }
 .answers, .memory-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 9px; margin-top: 12px; }
 .answer, .flip {
   display: grid;
@@ -272,6 +273,7 @@ h1, h2, p { margin: 0; }
 .flip { min-height: 100px; background: var(--lake); color: var(--butter); border-color: transparent; }
 .flip.revealed { background: var(--white); }
 .flip.matched { background: var(--leaf); border-color: var(--lake); }
+.memory-picture { display: block; width: 100%; height: clamp(54px, 12vw, 82px); object-fit: contain; }
 .finished { text-align: center; }
 .victory {
   padding: clamp(22px, 5vw, 35px) 15px 19px;
@@ -389,6 +391,10 @@ h1, h2, p { margin: 0; }
   .tile small { font-size: 14px; }
 }
 @media (max-width: 380px) {
+  .brand { font-size: 24px; }
+  .brand-mark { width: 36px; height: 36px; margin-right: 7px; }
+  .top-controls { gap: 6px; }
+  .stars, .sound-button { padding-inline: 9px; }
   .tiles { gap: 9px; }
   .hero { min-height: 198px; }
   .hero::before { background-position: right -28px center; }

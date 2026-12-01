@@ -71,7 +71,7 @@ const Catalog = (function () {
   }
 
   function link(href, content, css) {
-    return '<a class="' + css + '" href="#' + href + '" data-catalog-entry>' + content + '</a>';
+    return '<a class="' + css + '" href="#' + href + '">' + content + '</a>';
   }
 
   function button(label, action, css, item) {
@@ -87,7 +87,7 @@ const Catalog = (function () {
   function home(group) {
     const selected = group || groups[0];
     const tabs = groups.map(function (entry) {
-      return '<a class="catalog-tab" href="#catalog/' + entry.id + '" data-catalog-entry' +
+      return '<a class="catalog-tab" href="#catalog/' + entry.id + '"' +
         (entry.id === selected.id ? ' aria-current="true"' : '') + '>' +
         rawArt(entry.icon) + '<span>' + entry.title + '</span></a>';
     }).join("");
@@ -116,7 +116,7 @@ const Catalog = (function () {
   function tabs(current) {
     return '<nav class="lesson-tabs" aria-label="Режимы">' +
       ['learn','find'].map(function (mode) {
-        return '<a href="#' + mode + '/' + current.id + '" class="lesson-tab" data-catalog-entry' +
+        return '<a href="#' + mode + '/' + current.id + '" class="lesson-tab"' +
           (mode === current.page ? ' aria-current="true"' : '') + '>' +
           (mode === 'learn' ? 'Познакомиться' : 'Найди') + '</a>';
       }).join("") + '</nav>';
@@ -146,7 +146,8 @@ const Catalog = (function () {
   function find(current) {
     if (lesson.finished) {
       return '<section class="finished"><div class="victory"><div class="trophy" aria-hidden="true">★</div>' +
-        '<h2>Молодец!</h2><p class="prize-total">Три звезды в копилке</p></div>' +
+        '<h2>Молодец!</h2><p class="prize-total">Три звезды в копилке</p>' +
+        link("bank", "Открыть копилку", "bank-link") + '</div>' +
         '<p class="lesson-offscreen">Найдите похожую картинку в книжке вместе.</p>' +
         '<div class="actions">' + link("catalog/" + current.group.id, "К играм", "secondary") +
         button("Ещё раунд", "repeat", "primary") + '</div></section>';
@@ -222,7 +223,10 @@ const Catalog = (function () {
     const action = target.dataset.catalog;
     const id = target.dataset.lessonItem;
     if (action === "show" && current.page === "learn") {
+      const previous = root.querySelector(".selected-card");
+      if (previous) previous.classList.remove("selected-card");
       lesson.selected = id;
+      target.classList.add("selected-card");
       root.querySelector(".lesson-feedback").textContent = clean(items[id].name);
       animate(root, id);
       playItem(id, hooks.play);

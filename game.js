@@ -8,12 +8,12 @@ const games = {
 };
 
 const speechCards = [
-  ["🐱", "Кот", "Кот спит."],
-  ["🐶", "Пёс", "Пёс бежит."],
-  ["🐸", "Лягушка", "Лягушка прыгает."],
-  ["🐟", "Рыба", "Рыба плывёт."],
-  ["🦆", "Утка", "Утка крякает."],
-  ["🐻", "Мишка", "Мишка сидит."]
+  ["cat", "Кот", "Кот спит."],
+  ["dog", "Пёс", "Пёс бежит."],
+  ["frog", "Лягушка", "Лягушка прыгает."],
+  ["fish", "Рыба", "Рыба плывёт."],
+  ["duck", "Утка", "Утка крякает."],
+  ["teddy", "Мишка", "Мишка сидит."]
 ];
 
 const figures = {
@@ -25,9 +25,9 @@ const figures = {
 };
 
 const memoryPictures = [
-  ["🦋", "Бабочка"],
-  ["🐢", "Черепаха"],
-  ["🍋", "Лимон"]
+  ["butterfly", "Бабочка"],
+  ["turtle", "Черепаха"],
+  ["lemon", "Лимон"]
 ];
 
 const app = document.getElementById("app");
@@ -273,14 +273,19 @@ function button(label, action, style) {
 }
 
 function listenButton() {
-  return button(soundEnabled ? "🔊 Послушать" : "🔇 Включить звук", "listen", "secondary");
+  return button("🔊 Послушать", "listen", "secondary");
+}
+
+function gamePicture(id, css, alt = "") {
+  return '<img class="' + css + '" src="' + Curriculum.src(Curriculum.items[id].art) +
+    '" alt="' + alt + '" draggable="false">';
 }
 
 function speech() {
   const card = speechCards[state.index];
   return heading("Послушай и повтори", state.index + 1, speechCards.length) +
-    '<div class="board"><span class="picture" aria-hidden="true">' + card[0] +
-    '</span><p class="word">' + card[1] + '</p><p class="phrase">' + card[2] + '</p></div>' +
+    '<div class="board">' + gamePicture(card[0], "picture") +
+    '<p class="word">' + card[1] + '</p><p class="phrase">' + card[2] + '</p></div>' +
     '<div class="actions">' + listenButton() + button("Дальше", "next", "primary") + '</div>';
 }
 
@@ -294,7 +299,7 @@ function quiz() {
   const correct = state.selection === round.answer;
   const question = isCounting ? "Сколько яблок?" : "Найди такую фигуру";
   const apples = '<div class="apples">' +
-    '<span role="img" aria-label="Яблоко">🍎</span>'.repeat(isCounting ? round.answer : 0) + '</div>';
+    gamePicture("apple", "quiz-apple", "Яблоко").repeat(isCounting ? round.answer : 0) + '</div>';
   const example = isCounting ? apples :
     '<span role="img" aria-label="' + figures[round.answer][0] + '">' + shape(round.answer) + '</span>';
   const choices = round.choices.map(function (answer, index) {
@@ -321,7 +326,7 @@ function memory() {
     const appearance = matched ? " matched" : revealed ? " revealed" : "";
     return '<button class="flip' + appearance + '" type="button" data-action="flip" data-index="' + index +
       '" aria-label="' + label + '"' + (revealed || state.up.length === 2 ? " disabled" : "") +
-      '><span aria-hidden="true">' + (revealed ? picture[0] : "✦") + '</span></button>';
+      '>' + (revealed ? gamePicture(picture[0], "memory-picture") : '<span aria-hidden="true">✦</span>') + '</button>';
   }).join("");
 
   return heading("Найди одинаковые картинки", state.matched.length / 2, state.cards.length / 2) +
@@ -460,18 +465,24 @@ function focusHeading() {
   window.scrollTo(0, 0);
 }
 
-soundButton.addEventListener("click", function () {
-  soundEnabled = !soundEnabled;
+function setSound(enabled) {
+  if (soundEnabled === enabled) return;
+  soundEnabled = enabled;
   saveSetting("sound", soundEnabled ? "on" : "off");
   if (!soundEnabled) stopVoice();
-  render();
+  updateHeader();
+}
+
+soundButton.addEventListener("click", function () {
+  setSound(!soundEnabled);
 });
 
 app.addEventListener("click", function (event) {
-  const tile = event.target.closest(".tile, .words-mini") || event.target.closest("a[data-catalog-entry]");
-  if (tile && !event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey) {
+  const link = event.target.closest('a[href^="#"]');
+  if (link && !event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey) {
     event.preventDefault();
-    const href = tile.getAttribute("href");
+    const href = link.getAttribute("href");
+    if (href.slice(1) === location.hash.slice(1)) return;
     try {
       history.pushState(null, "", href);
     } catch (error) {
@@ -484,11 +495,7 @@ app.addEventListener("click", function (event) {
   }
   const catalogControl = event.target.closest("[data-catalog]");
   if (catalogControl && !catalogControl.disabled && Catalog.route(state.game)) {
-    if (catalogControl.dataset.catalog === "listen" && !soundEnabled) {
-      soundEnabled = true;
-      saveSetting("sound", "on");
-      updateHeader();
-    }
+    if (catalogControl.dataset.catalog === "listen") setSound(true);
     Catalog.handle(state.game, catalogControl, app, {
       render: render,
       play: speakCatalog,
@@ -500,6 +507,7 @@ app.addEventListener("click", function (event) {
   }
   const wordControl = event.target.closest("[data-words]");
   if (wordControl && !wordControl.disabled && FirstWords.hasRoute(state.game) && !state.finished) {
+    if (wordControl.dataset.words === "listen") setSound(true);
     FirstWords.handle(wordControl, app, {
       render: render,
       say: speakFirstWord,
@@ -513,12 +521,7 @@ app.addEventListener("click", function (event) {
   const index = Number(target.dataset.index);
   switch (target.dataset.action) {
     case "listen":
-      if (!soundEnabled) {
-        soundEnabled = true;
-        saveSetting("sound", "on");
-        render();
-        app.querySelector('[data-action="listen"]').focus();
-      }
+      setSound(true);
       sayPrompt();
       break;
     case "next": next(); break;
