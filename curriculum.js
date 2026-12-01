@@ -79,18 +79,30 @@ const Curriculum = (function () {
   const transport = ["car","truck","bus","tractor","bulldozer","boat","plane","train"];
   const village = ["cow","hen","sheep","duck","dog","cat","pig","goat","goose"];
   const forest = ["fox","squirrel","hedgehog","owl","wolf","bear","hare","moose","beaver","raccoon","woodpecker"];
+  const speechCards = [
+    ["cat", "Кот", "Кот спит."],
+    ["dog", "Пёс", "Пёс бежит."],
+    ["frog", "Лягушка", "Лягушка прыгает."],
+    ["fish", "Рыба", "Рыба плывёт."],
+    ["duck", "Утка", "Утка крякает."],
+    ["teddy", "Мишка", "Мишка сидит."],
+    ["ball", "Мяч", "Мяч катится."],
+    ["apple", "Яблоко", "Яблоко лежит."],
+    ["cup", "Чашка", "Чашка стоит."],
+    ["car", "Машина", "Машина едет."],
+  ];
 
   function topic(title, color, art, choices, legacy, scene) {
     return { title: title, color: color, art: art, choices: choices, legacy: legacy, scene: scene };
   }
 
   const topics = {
-    "words-transport": topic("Транспорт","sky","car",transport,"Детали машины","road"),
+    "words-transport": topic("Транспорт","sky","car",transport,"Детали транспорта","road"),
     "words-village": topic("В деревне","leaf","cow",village,"Прогулка по двору","meadow"),
     "words-forest": topic("В лесу","leaf","fox",forest,"Прогулка по лесу","woodland"),
     "words-children": topic("Дети","peach","girl",["girl","boy","head","eye","nose","mouth","hand","foot"],"Части тела на картинке","nursery"),
     "words-toys": topic("Игрушки","peach","teddy",["ball","truck","teddy","rings","toy"],"Игрушки в комнате","playroom"),
-    speech: topic("Слова","peach","../speech.png",["cat","dog","frog","fish","duck","teddy"],"Слова и фразы","playroom"),
+    speech: topic("Слова","peach","../speech.png",speechCards.map(function (card) { return card[0]; }),"Слова и фразы","playroom"),
     "words-find": topic("Где мяч?","sky","ball",["ball","cup","toy","apple"],"Игра «Где мяч?»","playroom"),
     "words-animals": topic("Кто как говорит?","leaf","duck",village,"Послушать животных","meadow"),
     "words-bubbles": topic("Ещё пузырей!","sky","otter",["red-bubble","blue-bubble","yellow-bubble"],"Пускать пузыри","bubble-stage"),
@@ -135,5 +147,6 @@ const Curriculum = (function () {
     return "./assets/words/" + art + ".webp";
   }
 
-  return { items:items, topics:topics, groups:groups, transport:transport, village:village, forest:forest, clean:clean, prompt:prompt, src:src };
+  return { items:items, topics:topics, groups:groups, transport:transport, village:village, forest:forest,
+    speechCards:speechCards, clean:clean, prompt:prompt, src:src };
 })();

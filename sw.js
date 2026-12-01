@@ -1,15 +1,16 @@
 "use strict";
 
-const cacheName = "lapushki-v8";
+const cacheName = "lapushki-v9";
 const shell = [
-  "./", "./index.html", "./style.css?v=8", "./game.js?v=8", "./manifest.webmanifest",
-  "./first-words.css?v=8", "./first-words.js?v=6", "./catalog.css?v=7", "./catalog.js?v=8", "./curriculum.js?v=6",
+  "./", "./index.html", "./style.css?v=8", "./game.js?v=9", "./manifest.webmanifest",
+  "./first-words.css?v=9", "./first-words.js?v=9", "./catalog.css?v=7", "./catalog.js?v=8",
+  "./curriculum.js?v=9", "./transport-parts.js?v=9",
   "./assets/otter.jpg", "./assets/icon-180.png", "./assets/icon-192.png", "./assets/icon-512.png",
   "./assets/speech.png", "./assets/counting.png", "./assets/shapes.png", "./assets/memory.png",
   "./assets/celebration.mp3?v=3"
 ];
 const clips = [
-  "word-0", "word-1", "word-2", "word-3", "word-4", "word-5", "counting",
+  "word-0", "word-1", "word-2", "word-3", "word-4", "word-5", "word-6", "word-7", "word-8", "word-9", "counting",
   "circle", "triangle", "square", "diamond", "star", "memory", "correct", "retry", "pair", "finish"
 ].map(function (clip) { return "./assets/voice/" + clip + ".mp3?v=2"; });
 
@@ -29,7 +30,8 @@ const wordsVoice = [
   "cow", "hen", "sheep", "duck", "ball", "cup", "apple", "toy", "basket", "garage", "table",
   "find-0", "find-1", "find-2", "feed-0", "feed-1", "feed-2", "feed-action-0", "feed-action-1", "feed-action-2",
   "sort-0", "sort-1", "sort-2", "more", "try-again", "fox", "squirrel", "hedgehog", "owl", "play-ball", "truck", "teddy", "rings",
-  "count-1", "count-2", "count-3", "count-4", "count-5", "number-1", "number-2", "number-3", "number-4", "number-5"
+  "count-1", "count-2", "count-3", "count-4", "count-5", "number-1", "number-2", "number-3", "number-4", "number-5",
+  "cargo-bed", "cab", "pipe", "hood", "track", "blade", "hull", "wheelhouse", "rail", "wing", "propeller", "tail", "boiler"
 ].map(function (file) { return "./assets/words/voice/" + file + ".mp3?v=4"; });
 
 const catalogAssets = [

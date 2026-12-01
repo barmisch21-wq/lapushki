@@ -7,14 +7,7 @@ const games = {
   memory: { title: "Парочки", description: "Найди одинаковые картинки", picture: "🦋", sticker: "Бабочки" }
 };
 
-const speechCards = [
-  ["cat", "Кот", "Кот спит."],
-  ["dog", "Пёс", "Пёс бежит."],
-  ["frog", "Лягушка", "Лягушка прыгает."],
-  ["fish", "Рыба", "Рыба плывёт."],
-  ["duck", "Утка", "Утка крякает."],
-  ["teddy", "Мишка", "Мишка сидит."]
-];
+const speechCards = Curriculum.speechCards;
 
 const figures = {
   circle: ["Круг", "Найди круг."],

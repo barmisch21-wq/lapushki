@@ -72,7 +72,8 @@ const FirstWords = (function () {
   function hasRoute(route) { return route === "words" || Object.prototype.hasOwnProperty.call(routes, route); }
 
   function enter(route) {
-    activity = { route: route, child: "girl", round: 0, selected: "", correct: false, heard: [], turns: 0, popped: [], number: 0 };
+    activity = { route: route, vehicle: "car", child: "girl", round: 0, selected: "", correct: false,
+      heard: [], turns: 0, popped: [], number: 0 };
   }
 
   function stamp(id, label) {
@@ -121,10 +122,19 @@ const FirstWords = (function () {
     let prompt;
     let selector = "";
     if (isTransport) {
-      view = '<div class="words-stage road scene-car" data-stage>' + parts("car", carParts) + '</div>';
-      controls = partList(carParts.filter(function (part) { return part[0] !== "wheels"; })) +
-        '<a class="legacy-link" href="#learn/words-transport">Весь транспорт</a>';
-      prompt = "Коснись машины";
+      selector = vehiclePicker();
+      const vehicle = activity.vehicle;
+      if (vehicle === "car") {
+        view = '<div class="words-stage road scene-car" data-stage>' + parts("car", carParts) + '</div>';
+        controls = partList(carParts.filter(function (part) { return part[0] !== "wheels"; }));
+        prompt = "Коснись машины";
+      } else {
+        const spec = TransportParts[vehicle];
+        view = vehicleStage(vehicle, spec);
+        controls = vehiclePartList(spec);
+        prompt = "Коснись детали";
+      }
+      controls += '<a class="legacy-link" href="#learn/words-transport">Познакомиться</a>';
     } else if (isChildren) {
       selector = '<div class="child-switch" role="group" aria-label="Кого покажем">' +
         ["girl", "boy"].map(function (key) {
@@ -172,6 +182,42 @@ const FirstWords = (function () {
     return '<div class="detail-words" role="group" aria-label="Послушать названия">' +
       list.map(function (part) { return button(objects[part[0]], "part", part[0], "detail-button"); }).join("") +
       '</div>';
+  }
+
+  function vehiclePicker() {
+    const choices = Curriculum.transport.map(function (id) {
+      const vehicle = Curriculum.items[id];
+      return '<button type="button" class="vehicle-choice" data-words="vehicle" data-word="' + id +
+        '" aria-pressed="' + (activity.vehicle === id) + '"><img src="' + Curriculum.src(vehicle.art) +
+        '" alt="" draggable="false"><span>' + Curriculum.clean(vehicle.name) + '</span></button>';
+    });
+    return '<div class="vehicle-picker" role="group" aria-label="Выбери транспорт">' + choices.join("") + '</div>';
+  }
+
+  function vehicleStage(id, spec) {
+    const vehicle = Curriculum.items[id];
+    const src = Curriculum.src(vehicle.art);
+    const hotspots = spec.parts.map(function (part, index) {
+      const [left, top, width, height] = part.box;
+      return '<button type="button" class="hotspot vehicle-hotspot" data-words="vehicle-part" data-word="' + index +
+        '" aria-label="' + part.label + '" style="left:' + left + '%;top:' + top + '%;width:' + width +
+        '%;height:' + height + '%"></button>';
+    });
+    return '<div class="words-stage vehicle-stage ' + spec.scene + '" data-stage><div class="vehicle-sprite" style="--vehicle-ratio:' +
+      spec.ratio + '"><img class="vehicle-base" src="' + src + '" alt="" draggable="false">' +
+      '<img class="vehicle-piece" src="' + src + '" alt="" draggable="false">' +
+      '<button type="button" class="hotspot hot-whole" data-words="vehicle" data-word="' + id +
+      '" aria-label="' + Curriculum.clean(vehicle.name) + '"></button>' + hotspots.join("") + '</div></div>';
+  }
+
+  function vehiclePartList(spec) {
+    const seen = new Set();
+    const buttons = spec.parts.map(function (part, index) {
+      if (seen.has(part.word)) return "";
+      seen.add(part.word);
+      return button(part.label, "vehicle-part", String(index), "detail-button");
+    });
+    return '<div class="detail-words" role="group" aria-label="Послушать названия деталей">' + buttons.join("") + '</div>';
   }
 
   function pictureButtons(items, action) {
@@ -273,8 +319,26 @@ const FirstWords = (function () {
     if (live) live.textContent = label;
     if (!stage) return;
     stage.dataset.motion = "";
-    stage.offsetWidth;
+    void stage.offsetWidth;
     stage.dataset.motion = name;
+  }
+
+  function moveVehiclePart(root, index, say) {
+    const parts = TransportParts[activity.vehicle].parts;
+    const part = parts[index];
+    const buttonIndex = parts.findIndex(function (piece) { return piece.word === part.word; });
+    const sprite = root.querySelector(".vehicle-sprite");
+    sprite.classList.remove("vehicle-separating");
+    const previous = root.querySelector(".part-selected");
+    if (previous) previous.classList.remove("part-selected");
+    root.querySelector('.detail-button[data-word="' + buttonIndex + '"]').classList.add("part-selected");
+    sprite.dataset.pieceMotion = part.motion;
+    sprite.style.setProperty("--piece-mask", part.mask);
+    sprite.style.setProperty("--vehicle-cutout", part.cutout);
+    sprite.style.setProperty("--piece-origin", part.origin);
+    mark(root, "vehicle-part", part.label);
+    sprite.classList.add("vehicle-separating");
+    say(part.word, part.label);
   }
 
   function listen(route, say) {
@@ -289,6 +353,24 @@ const FirstWords = (function () {
     const route = activity.route;
     const say = hooks.say;
     switch (action) {
+      case "vehicle": {
+        if (activity.vehicle !== id) {
+          activity.vehicle = id;
+          hooks.render();
+          root.querySelector('.vehicle-choice[aria-pressed="true"]').focus({ preventScroll: true });
+        }
+        const sprite = root.querySelector(".vehicle-sprite");
+        if (sprite) sprite.classList.remove("vehicle-separating");
+        const piece = root.querySelector(".part-selected");
+        if (piece) piece.classList.remove("part-selected");
+        const label = Curriculum.clean(Curriculum.items[id].name);
+        mark(root, id === "car" ? "car" : "vehicle", label);
+        say(id, label);
+        break;
+      }
+      case "vehicle-part":
+        moveVehiclePart(root, Number(id), say);
+        break;
       case "part":
         mark(root, id, objects[id]);
         say(id === "wheels" ? "wheel" : id.replace("-right", ""), objects[id]);
