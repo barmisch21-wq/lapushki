@@ -111,15 +111,12 @@ const Catalog = (function () {
 
   function pick(current) {
     const topic = topics[current.id];
-    const mila = current.id === "words-children"
-      ? '<div><a class="legacy-link" href="./3d/">Попробовать 3D с Милой</a></div>'
-      : "";
     return '<section class="lesson">' + title(topic.title, "catalog/" + current.group.id, "Каталог") +
       '<div class="topic-cover ' + topic.color + '">' + rawArt(topic.art) + '</div>' +
       '<nav class="mode-picks" aria-label="Режимы игры">' +
       link("learn/" + current.id, '<span class="mode-icon" aria-hidden="true">♪</span><span><strong>Познакомиться</strong><small>Коснись и послушай</small></span>', "mode-card mode-learn") +
       link("find/" + current.id, '<span class="mode-icon" aria-hidden="true">★</span><span><strong>Найди</strong><small>Выбери картинку</small></span>', "mode-card mode-find") +
-      '</nav>' + link(current.id, topic.legacy, "legacy-link") + mila + '</section>';
+      '</nav>' + link(current.id, topic.legacy, "legacy-link") + '</section>';
   }
 
   function tabs(current) {
@@ -175,7 +172,7 @@ const Catalog = (function () {
       '<p class="lesson-question">' + clean(prompt.text) + '</p>' + example +
       pictures(current, round.choices, "answer") + '<p class="lesson-feedback" aria-live="polite">' + feedback + '</p>' +
       '<div class="actions lesson-actions">' + button('🔊 Послушать', "listen", "secondary") +
-      (lesson.correct ? button(completed === lesson.rounds.length ? "Готово" : "Дальше", "next", "primary") : '') + '</div>';
+       '</div>';
   }
 
   function parents() {
@@ -261,7 +258,7 @@ const Catalog = (function () {
       if (lesson.correct) {
         animate(root, id);
         hooks.fly(root.querySelector(".correct-card"));
-        root.querySelector('[data-catalog="next"]').focus({preventScroll:true});
+        hooks.advance(() => handle(key, {dataset:{catalog:"next"}}, root, hooks));
         hooks.play("applause", "Верно!");
       } else {
         root.querySelector('[data-lesson-item="' + id + '"]').focus({preventScroll:true});

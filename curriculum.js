@@ -15,7 +15,7 @@ const Curriculum = (function () {
     bulldozer: item("Бульд+озер", "Гд+е бульд+озер?", "@bulldozer", null, "tracks"),
     boat: item("К+атер", "Гд+е к+атер?", "@boat", null, "water"),
     plane: item("Самол+ёт", "Гд+е самол+ёт?", "@plane", null, "plane"),
-    train: item("П+оезд", "Гд+е п+оезд?", "@train", null, "train"),
+    train: item("Паров+оз", "Гд+е паров+оз?", "@train", null, "train"),
     girl: item("Д+евочка", "Гд+е д+евочка?", "girl", "words/girl"),
     boy: item("М+альчик", "Гд+е м+альчик?", "boy", "words/boy"),
     head: item("Голов+а", "Покаж+и голов+у.", "@head", "words/head"),
@@ -56,6 +56,9 @@ const Curriculum = (function () {
     table: item("Ст+ол", "Гд+е ст+ол?", "table", "words/table"),
     frog: item("Ляг+ушка", "Гд+е ляг+ушка?", "@frog"),
     fish: item("Р+ыба", "Гд+е р+ыба?", "@fish"),
+    bell: item("Колок+ольчик","Гд+е колок+ольчик?","workshop:bell"),
+    kite: item("Возд+ушный зм+ей","Гд+е возд+ушный зм+ей?","workshop:kite"),
+    "watering-can": item("Л+ейка","Гд+е л+ейка?","workshop:can"),
     butterfly: item("Б+абочка", "Гд+е б+абочка?", "@butterfly"),
     turtle: item("Череп+аха", "Гд+е череп+аха?", "@turtle"),
     lemon: item("Лим+он", "Гд+е лим+он?", "@lemon"),
@@ -101,9 +104,9 @@ const Curriculum = (function () {
     "words-village": topic("В деревне","leaf","cow",village,"Прогулка по двору","meadow"),
     "words-forest": topic("В лесу","leaf","fox",forest,"Прогулка по лесу","woodland"),
     "words-children": topic("Дети","peach","girl",["girl","boy","head","eye","nose","mouth","hand","foot"],"Части тела на картинке","nursery"),
-    "words-toys": topic("Игрушки","peach","teddy",["ball","truck","teddy","rings","toy"],"Игрушки в комнате","playroom"),
+    "words-toys": topic("Игрушки","peach","teddy",["ball","truck","teddy","rings","toy","bell","kite"],"Игрушки в комнате","playroom"),
     speech: topic("Слова","peach","../speech.png",speechCards.map(function (card) { return card[0]; }),"Слова и фразы","playroom"),
-    "words-find": topic("Где мяч?","sky","ball",["ball","cup","toy","apple"],"Игра «Где мяч?»","playroom"),
+    "words-find": topic("Где мяч?","sky","ball",["ball","cup","toy","apple","watering-can","bell","kite"],"Игра «Где мяч?»","playroom"),
     "words-animals": topic("Кто как говорит?","leaf","duck",village,"Послушать животных","meadow"),
     "words-bubbles": topic("Ещё пузырей!","sky","otter",["red-bubble","blue-bubble","yellow-bubble"],"Пускать пузыри","bubble-stage"),
     "words-feed": topic("Покорми выдру","peach","apple",["apple","cup","pillow"],"Покормить выдру","nursery"),
@@ -111,7 +114,7 @@ const Curriculum = (function () {
     "words-numbers": topic("Цифры","butter","play-ball",["digit-1","digit-2","digit-3","digit-4","digit-5"],"Считать мячики","number-bank"),
     counting: topic("Счёт","leaf","../counting.png",["apples-1","apples-2","apples-3","apples-4","apples-5"],"Посчитать яблоки","number-bank"),
     shapes: topic("Фигуры","sky","../shapes.png",["circle","triangle","square","diamond","star"],"Подобрать фигуру","playroom"),
-    memory: topic("Парочки","butter","../memory.png",["butterfly","turtle","lemon"],"Открывать парочки","meadow"),
+    memory: topic("Парочки","butter","../memory.png",["butterfly","turtle","lemon","apple","ball","teddy","bell","kite"],"Открывать парочки","meadow"),
   };
 
   const groups = [
@@ -142,6 +145,7 @@ const Curriculum = (function () {
   }
 
   function src(art) {
+    if (art.startsWith("workshop:")) return "./workshop/art/" + art.slice(9) + ".webp";
     if (art.startsWith("@")) return "./assets/catalog/" + art.slice(1) + ".webp";
     if (art.startsWith("../")) return "./assets/" + art.slice(3);
     return "./assets/words/" + art + ".webp";

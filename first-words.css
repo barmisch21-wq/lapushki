@@ -571,3 +571,11 @@
 @media (max-width: 680px) {
   .vehicle-picker { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 }
+@media (prefers-reduced-motion:no-preference) {
+  .scene-children[data-motion^="hand"] .interactive-sprite { animation:greeting-posture 1s ease-in-out; transform-origin:50% 95%; }
+  .scene-children[data-motion^="foot"] .interactive-sprite { animation:step-posture .8s ease-in-out; transform-origin:50% 94%; }
+  .scene-children[data-motion="mouth"] .layer-mouth { animation:say-word .75s ease-in-out; }
+  @keyframes greeting-posture { 28%,65% { transform:translateX(-50%) rotate(-2deg); } 47% { transform:translateX(-50%) rotate(.7deg); } }
+  @keyframes step-posture { 35% { transform:translate(-48%,-1.7%) rotate(2deg); } 72% { transform:translate(-51%,-.4%); } }
+  @keyframes say-word { 22%,64% { opacity:1; transform:scale(.94,1.48); } 43%,84% { opacity:1; transform:scale(1.09,.92); } }
+}

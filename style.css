@@ -401,3 +401,7 @@ h1[tabindex="-1"]:focus { outline: none; }
   .hero h1 { font-size: 38px; }
   .hero p { font-size: 16px; }
 }
+#app button, #app a, #app img { -webkit-touch-callout:none; -webkit-user-select:none; user-select:none; }
+#app button:not([data-piece]), #app a { touch-action:manipulation; }
+.speech-card { display:block; width:100%; font:inherit; color:inherit; }
+.treasure-art { height:58px; width:68px; object-fit:contain; display:block; margin:auto; }

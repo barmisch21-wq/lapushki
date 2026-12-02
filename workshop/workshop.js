@@ -1,5 +1,5 @@
-import { games, sections, sizes } from "./lessons.js?v=1";
-import { menu, roundView, finale, progress } from "./views.js?v=1";
+import { games, sections, sizeNames } from "./lessons.js?v=13";
+import { menu, roundView, finale, progress } from "./views.js?v=13";
 
 const app = document.querySelector("#app");
 const stars = document.querySelector("#total");
@@ -58,6 +58,13 @@ sound.addEventListener("click", () => {
 function audio(id) {
   if (!soundOn) return;
   const effects = { celebrate:"../assets/celebration.mp3?v=3", click:"../assets/words/pop.mp3?v=4" };
+  const names = {apple:"words/apple",teddy:"words/teddy",rings:"words/rings",toy:"words/toy",
+    "name-bell":"catalog/bell",can:"catalog/watering-can"};
+  const name = names[id];
+  if (name) {
+    const [group, file] = name.split("/");
+    effects[id] = "../assets/"+group+"/voice/"+file+".mp3?v="+(group === "words" ? "4" : "13");
+  }
   narrator.src = effects[id] || "./voice/" + id + ".mp3";
   narrator.play().catch(() => {});
 }
@@ -165,7 +172,15 @@ function complete(message) {
   const bar = app.querySelector(".progress");
   bar.setAttribute("aria-valuenow", state.index + 1);
   bar.innerHTML = progress(games[page], state);
-  app.querySelector('[data-action="next"]').hidden = false;
+  const completed = state;
+  const started = Date.now();
+  function proceed() {
+    if (state !== completed || state.finished) return;
+    if (document.hidden || (!narrator.paused && !narrator.ended && Date.now()-started < 9000)) {
+      setTimeout(proceed, 220);
+    } else next();
+  }
+  setTimeout(proceed, 2000);
   starFlight();
 }
 
@@ -201,7 +216,7 @@ async function glide(ghost, destination, spin = false) {
 }
 
 async function performWord(button) {
-  if (state.busy) return;
+  if (state.busy || state.done) return;
   const round = current();
   if (button.dataset.choice !== round.answer) {
     if (state.done) return;
@@ -261,9 +276,9 @@ async function place(id, target, ghost) {
   const restoreFocus = document.activeElement === source || document.activeElement === target;
   state.busy = true;
   const round = current();
-  const finished = state.placed.size + 1 === (page === "size" ? 2 : round.cuts.length - 1);
-  if (page === "size") audio(id);
-  else audio(finished ? round.art : "click");
+  const finished = state.placed.size + 1 === (page === "size" ? 2 : round.order.length);
+  if (page === "size") audio(id + (round.art === "apple" ? "-n" : round.art === "rings" ? "-f" : ""));
+  else audio(finished ? (round.art === "bell" ? "name-bell" : round.art) : "click");
   await glide(ghost || ghostFrom(source), target.getBoundingClientRect());
   if (state !== playing) return;
   state.busy = false;
@@ -271,13 +286,13 @@ async function place(id, target, ghost) {
   state.hint = null;
   state.latest = id;
   state.placed.add(id);
-  state.message = page === "size" ? sizes[id] + '!' : "Деталь на месте.";
+  state.message = page === "size" ? sizeNames[round.art][id] + '!' : "Деталь на месте.";
   draw();
   if (finished) {
     complete(page === "size" ? "Обе игрушки на своих местах!" : round.result);
   }
-  if (restoreFocus) {
-    app.querySelector(finished ? '[data-action="next"]' : "[data-piece]:not([disabled])")?.focus({preventScroll:true});
+  if (restoreFocus && !finished) {
+    app.querySelector("[data-piece]:not([disabled])")?.focus({preventScroll:true});
   }
 }
 
@@ -312,6 +327,7 @@ app.addEventListener("click", event => {
   switch (button.dataset.action) {
     case "prompt": listen(); break;
     case "hear":
+      if (state.done) break;
       moveScene();
       complete(current().result);
       audio(current().id);

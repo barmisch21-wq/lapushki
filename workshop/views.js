@@ -1,4 +1,4 @@
-import { sections, games, names, parts, picture, sizes, sizeNames } from "./lessons.js?v=1";
+import { sections, games, names, parts, picture, sizes, sizeNames } from "./lessons.js?v=13";
 
 const img = (id, css = "") => '<img class="' + css + '" src="' + picture(id) + '" alt="" draggable="false">';
 const action = (id, label, css = "secondary", extra = "") =>
@@ -63,7 +63,7 @@ const disabled = (state, id) => done(state, id) ? " disabled" : "";
 
 function sizeScene(round, state) {
   const order = state.index % 2 === 0 ? ["small","big"] : ["big","small"];
-  const place = id => action("place", img(round.art) + '<span>' + sizes[id] + '</span>',
+  const place = id => action("place", img(round.art) + '<span>' + sizeNames[round.art][id].split(' ')[0] + '</span>',
     "fit-target size-target" + targetClass(state, id) + (done(state, id) ? " placed" : "") +
     (state.latest === id ? " fresh" : ""), ' data-target="' + id + '"' + disabled(state, id));
   const board = '<div class="scene"><div class="targets-size">' + order.map(place).join("") + '</div></div>';
@@ -74,7 +74,22 @@ function sizeScene(round, state) {
     ).join("") + '</div>';
 }
 
+// Shared vertices keep each silhouette and its touch target aligned.
+const layouts = {
+  diagonal:["0,0 100,0 0,100","100,0 100,100 0,100"],
+  four:["0,0 55,0 46,53 0,44","55,0 100,0 100,57 46,53","0,44 46,53 54,100 0,100","46,53 100,57 100,100 54,100"],
+  fan:["0,0 100,0 46,54","100,0 100,100 46,54","100,100 0,100 46,54","0,100 0,0 46,54"],
+  six:["0,0 34,0 30,52 0,45","34,0 69,0 65,47 30,52","69,0 100,0 100,55 65,47",
+    "0,45 30,52 38,100 0,100","30,52 65,47 69,100 38,100","65,47 100,55 100,100 69,100"]
+};
 function cut(round, id) {
+  if (round.layout) {
+    const points = layouts[round.layout][id].split(" ").map(pair => pair.split(",").map(Number));
+    const axis = n => points.map(p => p[n]);
+    const shift = a => 50 - (Math.min(...a) + Math.max(...a)) / 2;
+    return "--mask:polygon(" + points.map(([x,y]) => x+"% "+y+"%").join(",") + ");--dx:" +
+      shift(axis(0)) + "%;--dy:" + shift(axis(1)) + "%";
+  }
   const index = Number(id);
   const start = round.cuts[index];
   const end = round.cuts[index + 1];
@@ -83,20 +98,20 @@ function cut(round, id) {
 }
 
 function puzzleScene(round, state) {
-  const ids = round.cuts.slice(1).map((_, i) => String(i));
-  const name = id => ids.length === 2 && id === "1" ? parts[2] : parts[id];
+  const ids = round.order.map((_, i) => String(i));
+  const name = id => round.layout ? "Деталь " + (Number(id)+1) : ids.length === 2 && id === "1" ? parts[2] : parts[id];
   const assembled = state.placed.size === ids.length;
   const layers = ids.filter(id => done(state, id)).map(id =>
     '<img class="puzzle-layer" style="' + cut(round, id) + '" src="' + picture(round.art) + '" alt="" draggable="false">'
   );
-  const board = '<div class="scene"><div class="puzzle-board' + (assembled ? ' complete' : '') + '">' +
+  const board = '<div class="scene"><div class="puzzle-board' + (round.layout ? ' shaped' : '') + (assembled ? ' complete' : '') + '">' +
     img(round.art, "puzzle-base") + layers.join("") +
     (assembled ? img(round.art, "puzzle-full " + round.art) : "") +
     ids.map(id => action("place", "", "fit-target puzzle-target" + targetClass(state, id),
       ' data-target="' + id + '" style="' + cut(round, id) + '" aria-label="' + name(id) + '"' + disabled(state, id))
     ).join("") + '</div></div>';
   if (assembled) return board;
-  return board + '<div class="tray" style="--count:' + ids.length + '" aria-label="Детали картинки">' + round.order.map(String).map(id =>
+  return board + '<div class="tray" style="--count:' + Math.min(ids.length, 3) + '" aria-label="Детали картинки">' + round.order.map(String).map(id =>
       action("pick", '<span class="fragment" style="' + cut(round, id) + '">' + img(round.art) + '</span>',
         "piece" + (picked(state, id) ? " selected" : ""), ' data-piece="' + id + '" aria-label="' +
         name(id) + '"' + pressed(state, id) + disabled(state, id))
@@ -114,8 +129,7 @@ export function roundView(key, state) {
     '</div></header><h1 tabindex="-1">' + game.title + '</h1><div class="instruction"><p>' +
     prompt(key, round) + '</p>' + action("prompt", "♪ Послушать") +
     '</div>' + views[key](round, state) + '<footer class="round-footer"><p class="feedback" aria-live="polite">' +
-    state.message + '</p>' + action("next", state.index + 1 === game.rounds.length ? "Готово" : "Дальше",
-      "primary", state.done ? "" : " hidden") + '</footer></section>';
+    state.message + '</p></footer></section>';
 }
 
 export function finale(game) {

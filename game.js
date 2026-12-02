@@ -20,7 +20,8 @@ const figures = {
 const memoryPictures = [
   ["butterfly", "Бабочка"],
   ["turtle", "Черепаха"],
-  ["lemon", "Лимон"]
+  ["lemon", "Лимон"], ["apple", "Яблоко"], ["ball", "Мяч"], ["teddy", "Мишка"],
+  ["bell", "Колокольчик"], ["kite", "Воздушный змей"]
 ];
 
 const app = document.getElementById("app");
@@ -109,8 +110,9 @@ function speak(id, text) {
 }
 
 function speakFirstWord(id, text) {
+  if (id.startsWith("ask-")) return speakCatalog(id, text);
   const catalogWord = Curriculum.items[id];
-  if (catalogWord && catalogWord.effect) {
+  if (catalogWord && (catalogWord.effect || catalogWord.art.startsWith("workshop:"))) {
     speakCatalog(id, text);
     return;
   }
@@ -120,7 +122,7 @@ function speakFirstWord(id, text) {
 function speakCatalog(id, text) {
   if (id.startsWith("words/")) return speakFirstWord(id.slice(6), text);
   if (id.startsWith("old/")) return speak(id.slice(4), text);
-  const file = id === "final-applause" ? "./assets/celebration.mp3?v=3" : "./assets/catalog/voice/" + id + ".mp3?v=6";
+  const file = id === "final-applause" ? "./assets/celebration.mp3?v=3" : "./assets/catalog/voice/" + id + ".mp3?v=13";
   playAudio(file, function () { speakWithDevice(text); });
 }
 
@@ -161,8 +163,21 @@ function makeRounds(kind) {
   });
 }
 
+let advanceTimer;
+function advance(callback, delay = 1450) {
+  clearTimeout(advanceTimer);
+  const started = Date.now();
+  function proceed() {
+    if (document.hidden || (audio && !audio.paused && !audio.ended && Date.now() - started < 9000)) {
+      advanceTimer = setTimeout(proceed, 200);
+    } else callback();
+  }
+  advanceTimer = setTimeout(proceed, delay);
+}
+
 function enterGame(game, focus) {
   clearTimeout(flipTimer);
+  clearTimeout(advanceTimer);
   stopVoice();
   document.querySelectorAll(".flying-star").forEach(function (star) { star.remove(); });
   state = { game: game, index: 0, selection: null, finished: false };
@@ -170,7 +185,8 @@ function enterGame(game, focus) {
   if (FirstWords.hasRoute(game)) FirstWords.enter(game);
   if (game === "counting" || game === "shapes") state.rounds = makeRounds(game);
   if (game === "memory") {
-    state.cards = shuffle([0, 1, 2, 0, 1, 2]);
+    const deck = shuffle(memoryPictures.map((_, i) => i)).slice(0, 3);
+    state.cards = shuffle(deck.concat(deck));
     state.up = [];
     state.matched = [];
   }
@@ -233,6 +249,13 @@ function rewardSticker(key) {
 }
 
 function bank() {
+  const total = totalStars();
+  const album = [[1,"apple","Яблоко"],[5,"butterfly","Бабочка"],[10,"kite","Воздушный змей"],
+    [20,"turtle","Черепаха"],[35,"bell","Колокольчик"],[50,"train","Паровоз"]];
+  const discoveries = album.map(([threshold,id,label]) => total >= threshold
+    ? '<button class="detail-button" data-action="treasure" data-id="'+id+'">'+gamePicture(id,"treasure-art")+label+'</button>'
+    : '<span class="detail-button">★ '+threshold+'</span>').join("");
+
   const stickers = rewardKeys.map(function (key) {
     const sticker = rewardSticker(key);
     const game = sticker.game;
@@ -248,7 +271,7 @@ function bank() {
   return '<section class="game bank"><nav class="game-nav"><a class="back" href="#">‹ Все игры</a></nav>' +
     '<div class="bank-total"><span aria-hidden="true">★</span><div><h1 tabindex="-1">Копилка</h1>' +
     '<p>Звёзд собрано <strong>' + totalStars() + '</strong></p></div></div>' +
-    '<h2>Мои наклейки</h2><ul class="bank-stickers">' + stickers + '</ul></section>';
+     '<h2>Подарки за звёзды</h2><p>Коснись открытой картинки и послушай.</p><div class="detail-words">' + discoveries + '</div><h2>Мои наклейки</h2><ul class="bank-stickers">' + stickers + '</ul></section>';
 }
 
 function heading(title, progress, total) {
@@ -277,9 +300,9 @@ function gamePicture(id, css, alt = "") {
 function speech() {
   const card = speechCards[state.index];
   return heading("Послушай и повтори", state.index + 1, speechCards.length) +
-    '<div class="board">' + gamePicture(card[0], "picture") +
-    '<p class="word">' + card[1] + '</p><p class="phrase">' + card[2] + '</p></div>' +
-    '<div class="actions">' + listenButton() + button("Дальше", "next", "primary") + '</div>';
+    '<button type="button" class="board speech-card" data-action="hear-word">' + gamePicture(card[0], "picture") +
+    '<p class="word">' + card[1] + '</p><p class="phrase">' + card[2] + '</p></button>' +
+    '<p class="feedback">Коснись картинки и послушай</p><div class="actions">' + listenButton() + '</div>';
 }
 
 function shape(key) {
@@ -307,7 +330,7 @@ function quiz() {
   return heading(question, state.index + 1, state.rounds.length) +
     '<div class="board">' + example + '</div><div class="answers">' + choices + '</div>' +
     '<p class="feedback" aria-live="polite">' + result + '</p><div class="actions">' +
-    listenButton() + (correct ? button("Дальше", "next", "primary") : "") + '</div>';
+    listenButton() + '</div>';
 }
 
 function memory() {
@@ -385,6 +408,7 @@ function sayPrompt() {
     const card = speechCards[state.index];
     const instruction = state.index === 0 ? "Послушай и повтори. " : "";
     speak("word-" + state.index, instruction + card[1] + ". " + card[2]);
+
   } else if (state.game === "counting") {
     speak("counting", "Сколько яблок?");
   } else if (state.game === "shapes") {
@@ -416,13 +440,15 @@ function selectAnswer(index) {
   state.selection = round.choices[index];
   const correct = state.selection === round.answer;
   render();
-  app.querySelector(correct ? '[data-action="next"]' : '[data-action="answer"][data-index="' + index + '"]').focus();
-  if (correct) speak("correct", "Верно!");
+  if (!correct) app.querySelector('[data-action="answer"][data-index="' + index + '"]').focus();
+  if (correct) { speak("correct", "Верно!"); advance(next); }
   else speak("retry", "Попробуй ещё.");
 }
 
 function flip(index) {
   if (state.up.length === 2 || state.up.indexOf(index) !== -1 || state.matched.indexOf(index) !== -1) return;
+  const [id, label] = memoryPictures[state.cards[index]];
+  speakCatalog(Curriculum.items[id].voice || id, label);
   const first = state.up[0];
   if (first === undefined) {
     state.up = [index];
@@ -435,12 +461,13 @@ function flip(index) {
     state.matched.push(first, index);
     state.up = [];
     if (state.matched.length === state.cards.length) {
-      finish();
+      render();
+      advance(finish);
       return;
     }
     render();
     app.querySelector(".flip:not(:disabled)").focus();
-    speak("pair", "Пара найдена!");
+
     return;
   }
   state.up.push(index);
@@ -449,7 +476,7 @@ function flip(index) {
     state.up = [];
     render();
     app.querySelector('[data-action="flip"][data-index="' + index + '"]').focus();
-  }, 1100);
+  }, 1800);
 }
 
 function focusHeading() {
@@ -490,7 +517,7 @@ app.addEventListener("click", function (event) {
   if (catalogControl && !catalogControl.disabled && Catalog.route(state.game)) {
     if (catalogControl.dataset.catalog === "listen") setSound(true);
     Catalog.handle(state.game, catalogControl, app, {
-      render: render,
+      render: render, advance: advance,
       play: speakCatalog,
       star: awardRoundStar,
       fly: function (origin) { animateStars(1, origin); },
@@ -502,7 +529,7 @@ app.addEventListener("click", function (event) {
   if (wordControl && !wordControl.disabled && FirstWords.hasRoute(state.game) && !state.finished) {
     if (wordControl.dataset.words === "listen") setSound(true);
     FirstWords.handle(wordControl, app, {
-      render: render,
+      render: render, advance: advance,
       say: speakFirstWord,
       finish: finish,
       pop: function () { playAudio(FirstWords.base + "pop.mp3?v=4"); }
@@ -517,8 +544,9 @@ app.addEventListener("click", function (event) {
       setSound(true);
       sayPrompt();
       break;
-    case "next": next(); break;
+    case "hear-word": sayPrompt(); advance(next, 3000); break;
     case "answer": selectAnswer(index); break;
+    case "treasure": { const id = target.dataset.id; speakCatalog(Curriculum.items[id].voice || id, Curriculum.clean(Curriculum.items[id].name)); break; }
     case "flip": flip(index); break;
     case "again": enterGame(state.game, true); sayPrompt(); break;
   }

@@ -1,22 +1,21 @@
 "use strict";
 
-const cacheName = "lapushki-v12";
+const cacheName = "lapushki-v13";
 const milaPath = new URL("./3d/", self.location.href).pathname;
 const workshopPath = new URL("./workshop/", self.location.href).pathname;
 const shell = [
-  "./", "./index.html", "./style.css?v=8", "./game.js?v=9", "./manifest.webmanifest",
-  "./first-words.css?v=9", "./first-words.js?v=9", "./catalog.css?v=7", "./catalog.js?v=11",
-  "./curriculum.js?v=9", "./transport-parts.js?v=9",
+  "./", "./index.html", "./style.css?v=13", "./game.js?v=13", "./manifest.webmanifest",
+  "./first-words.css?v=13", "./first-words.js?v=13", "./catalog.css?v=13", "./catalog.js?v=13",
+  "./curriculum.js?v=13", "./transport-parts.js?v=9",
   "./assets/otter.jpg", "./assets/icon-180.png", "./assets/icon-192.png", "./assets/icon-512.png",
   "./assets/speech.png", "./assets/counting.png", "./assets/shapes.png", "./assets/memory.png",
-  "./assets/celebration.mp3?v=3", "./3d/", "./3d/style.css?v=1", "./3d/play.js?v=1",
-  "./3d/scene.js?v=1", "./3d/poster.webp", "./3d/mila.glb"
+  "./assets/celebration.mp3?v=3", "./3d/", "./touch.js?v=13"
 ];
-const workshop = ["./workshop/", "./workshop/style.css?v=2", "./workshop/workshop.js?v=2",
-  "./workshop/views.js?v=1", "./workshop/lessons.js?v=1"].concat(
+const workshop = ["./workshop/", "./workshop/style.css?v=13", "./workshop/workshop.js?v=13",
+  "./workshop/views.js?v=13", "./workshop/lessons.js?v=13"].concat(
   ["room", "bell", "can", "door", "kite", "boat", "flower"].map(function (id) { return "./workshop/art/" + id + ".webp"; }),
   ["ask-knock", "ask-bell", "ask-drop", "ask-bounce", "ask-give", "ask-roll", "ask-more", "give", "roll", "more",
-    "size", "small", "big", "puzzle", "kite", "boat", "flower", "retry", "knock", "bell", "drop", "bounce"
+    "size", "small", "big", "small-f", "big-f", "small-n", "big-n", "puzzle", "kite", "boat", "flower", "retry", "knock", "bell", "drop", "bounce"
   ].map(function (id) { return "./workshop/voice/" + id + ".mp3"; })
 );
 const clips = [
@@ -51,7 +50,7 @@ const catalogAssets = [
   "pig.webp", "plane.webp", "raccoon.webp", "tractor.webp", "train.webp", "truck.webp", "turtle.webp",
   "wolf.webp", "woodpecker-head.webp", "woodpecker-rest.webp", "woodpecker.webp"
 ].map(function (file) { return "./assets/catalog/" + file; }).concat([
-  "applause", "apples-1", "apples-2", "apples-3", "apples-4", "apples-5", "ask-apple", "ask-apples-1",
+  "bell","watering-can","kite","ask-bell","ask-watering-can","ask-kite", "applause", "apples-1", "apples-2", "apples-3", "apples-4", "apples-5", "ask-apple", "ask-apples-1",
   "ask-apples-2", "ask-apples-3", "ask-apples-4", "ask-apples-5", "ask-ball", "ask-bear", "ask-beaver",
   "ask-blue-bubble", "ask-boat", "ask-boy", "ask-bulldozer", "ask-bus", "ask-car", "ask-cat", "ask-circle",
   "ask-cow", "ask-cup", "ask-diamond", "ask-digit-1", "ask-digit-2", "ask-digit-3", "ask-digit-4",
@@ -65,7 +64,7 @@ const catalogAssets = [
   "feed-apple", "feed-cup", "feed-pillow", "fish", "frog", "goat", "goose", "hare", "lemon", "moose", "pig",
   "pillow", "plane", "raccoon", "red-bubble", "same", "sort-basket", "sort-garage", "sort-table", "square",
   "star", "tractor", "train", "triangle", "truck", "turtle", "wolf", "woodpecker", "yellow-bubble"
-].map(function (file) { return "./assets/catalog/voice/" + file + ".mp3?v=6"; }));
+].map(function (file) { return "./assets/catalog/voice/" + file + ".mp3?v=13"; }));
 
 async function cacheFiles(cache, files) {
   for (let first = 0; first < files.length; first += 16) {

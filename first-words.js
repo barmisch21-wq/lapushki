@@ -28,10 +28,10 @@ const FirstWords = (function () {
 
   const animals = Curriculum.village;
   const forest = Curriculum.forest;
-  const toys = ["play-ball", "truck", "teddy", "rings"];
+  const toys = ["play-ball", "truck", "teddy", "rings", "toy", "bell", "kite"];
   const calls = { cow: "Му-у!", hen: "Ко-ко-ко!", sheep: "Бе-е!", duck: "Кря-кря!", owl: "Ух-ух!",
     dog: "Гав!", cat: "Мяу!", pig: "Хрю!", goat: "Ме-е!", goose: "Га-га!" };
-  for (const id of animals.concat(forest)) {
+  for (const id of animals.concat(forest, ["bell","kite","watering-can"])) {
     objects[id] = Curriculum.clean(Curriculum.items[id].name);
   }
   const numbers = [
@@ -43,6 +43,12 @@ const FirstWords = (function () {
     { choices: ["ball", "cup"], answer: "ball", prompt: "Где мяч?" },
     { choices: ["apple", "toy"], answer: "toy", prompt: "Где машинка?" },
     { choices: ["cup", "apple"], answer: "apple", prompt: "Где яблоко?" },
+    { choices:["teddy","cup"], answer:"cup", prompt:"Где чашка?", voice:"ask-cup" },
+    { choices:["rings","teddy"], answer:"teddy", prompt:"Где мишка?", voice:"ask-teddy" },
+    { choices:["watering-can","bell"], answer:"watering-can", prompt:"Где лейка?", voice:"ask-watering-can" },
+    { choices:["teddy","bell"], answer:"bell", prompt:"Где колокольчик?", voice:"ask-bell" },
+    { choices:["kite","toy"], answer:"kite", prompt:"Где воздушный змей?", voice:"ask-kite" },
+    { choices:["rings","truck"], answer:"rings", prompt:"Где пирамидка?", voice:"ask-rings" },
   ];
   const feedRounds = [
     { choices: ["apple", "toy"], answer: "apple", prompt: "Дай выдре яблоко.", result: "Выдра ест." },
@@ -77,7 +83,7 @@ const FirstWords = (function () {
   }
 
   function stamp(id, label) {
-    return '<img src="' + base + id + '.webp" alt="' + (label || "") + '" draggable="false">';
+    return '<img src="' + (Curriculum.items[id]?.art.startsWith("workshop:") ? Curriculum.src(Curriculum.items[id].art) : base + id + ".webp") + '" alt="' + (label || "") + '" draggable="false">';
   }
 
   function render(route) {
@@ -223,7 +229,7 @@ const FirstWords = (function () {
   function pictureButtons(items, action) {
     return items.map(function (id) {
       return '<button type="button" class="animal animal-' + id + '" data-words="' + action + '" data-word="' + id + '"' +
-        ' aria-label="' + objects[id] + '"><img src="' + Curriculum.src(action === "animal" ? Curriculum.items[id].art : id) +
+        ' aria-label="' + objects[id] + '"><img src="' + Curriculum.src(Curriculum.items[id]?.art || id) +
         '" alt="" draggable="false"><span>' + objects[id] + '</span></button>';
     }).join("");
   }
@@ -255,13 +261,10 @@ const FirstWords = (function () {
   }
 
   function animalGame() {
-    const done = activity.heard.length >= 3;
     return '<section class="words-book words-game">' + heading(routes[activity.route].title, activity.route) +
       progress(Math.min(activity.heard.length, 3), 3) +
       '<div class="words-stage meadow scene-village expanded-scene" data-stage>' + pictureButtons(animals, "animal") + '</div>' +
-      '<p class="words-live" aria-live="polite">Коснись трёх разных животных</p>' +
-      '<div class="actions words-actions">' + (done ? button("Забрать звезду", "finish", "", "primary") : "") +
-      '</div></section>';
+      '<p class="words-live" aria-live="polite">Коснись трёх разных животных</p></section>';
   }
 
   function bubbles() {
@@ -277,7 +280,7 @@ const FirstWords = (function () {
       }).join("") : "") +
       '</div><p class="words-live" aria-live="polite">' + (show ? "Лопай пузыри!" : "Покажи или нажми «Ещё»") +
       '</p><div class="actions words-actions">' +
-      (done ? button("Забрать звезду", "finish", "", "primary") : button("Ещё!", "bubbles", "", "primary")) +
+      (done ? "" : button("Ещё!", "bubbles", "", "primary")) +
       '</div></section>';
   }
 
@@ -309,8 +312,7 @@ const FirstWords = (function () {
       '<p class="words-question">' + round.prompt + '</p>' + stage + answers +
       '<p class="words-live" aria-live="polite">' + feedback + '</p><div class="actions words-actions">' +
       button("🔊 Послушать", "listen") +
-      (activity.correct ? button(activity.round + 1 === config.rounds.length ? "Забрать звезду" : "Дальше",
-        "next", "", "primary") : "") + '</div></section>';
+      '</div></section>';
   }
 
   function mark(root, name, label) {
@@ -343,7 +345,8 @@ const FirstWords = (function () {
 
   function listen(route, say) {
     if (taskConfig[route]) {
-      say(route.slice(6) + "-" + activity.round, taskConfig[route].rounds[activity.round].prompt);
+      const round = taskConfig[route].rounds[activity.round];
+      say(round.voice || route.slice(6) + "-" + activity.round, round.prompt);
     }
   }
 
@@ -379,11 +382,13 @@ const FirstWords = (function () {
         activity.child = id;
         hooks.render();
         root.querySelector('[data-words="child"][aria-pressed="true"]').focus();
+        mark(root, "hand", id === "girl" ? "Девочка" : "Мальчик");
         say(id, id === "girl" ? "Девочка" : "Мальчик");
         break;
       case "animal": {
         if (route === "words-animals" && !activity.heard.includes(id)) {
           activity.heard.push(id);
+          if (activity.heard.length === 3) hooks.advance(hooks.finish, 2500);
           hooks.render();
           root.querySelector('[data-words="animal"][data-word="' + id + '"]').focus();
         }
@@ -423,7 +428,7 @@ const FirstWords = (function () {
         activity.turns++;
         activity.popped = [];
         hooks.render();
-        root.querySelector('[data-words="' + (activity.turns >= 3 ? "finish" : "bubbles") + '"]').focus();
+        if (activity.turns === 3) hooks.advance(hooks.finish, 4000);
         say("more", "Ещё!");
         break;
       case "pop":
@@ -439,7 +444,8 @@ const FirstWords = (function () {
         activity.selected = id;
         activity.correct = round.answer === id;
         hooks.render();
-        root.querySelector(activity.correct ? '[data-words="next"]' :
+        if (activity.correct) hooks.advance(() => handle({dataset:{words:"next"}}, root, hooks));
+        else root.querySelector(
           '[data-words="choose"][data-word="' + id + '"]').focus();
         if (activity.correct && route === "words-feed") say("feed-action-" + activity.round, round.result);
         else if (activity.correct) say(id, objects[id]);
