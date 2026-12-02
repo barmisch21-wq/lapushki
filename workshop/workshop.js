@@ -1,5 +1,5 @@
-import { games, sections, sizeNames } from "./lessons.js?v=13";
-import { menu, roundView, finale, progress } from "./views.js?v=13";
+import { games, sections, sizeNames } from "./lessons.js?v=14";
+import { menu, roundView, finale, progress } from "./views.js?v=14";
 
 const app = document.querySelector("#app");
 const stars = document.querySelector("#total");
@@ -63,9 +63,9 @@ function audio(id) {
   const name = names[id];
   if (name) {
     const [group, file] = name.split("/");
-    effects[id] = "../assets/"+group+"/voice/"+file+".mp3?v="+(group === "words" ? "4" : "13");
+    effects[id] = "../assets/"+group+"/voice/"+file+".mp3?v=14";
   }
-  narrator.src = effects[id] || "./voice/" + id + ".mp3";
+  narrator.src = effects[id] || "./voice/" + id + ".mp3?v=14";
   narrator.play().catch(() => {});
 }
 

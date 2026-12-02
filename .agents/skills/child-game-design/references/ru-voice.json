@@ -1,0 +1,14 @@
+{
+  "assets/catalog/voice/ask-head.mp3": ["Покаж+и г+олову."],
+  "workshop/voice/ask-bell.mp3": ["Позвон+и в колок+ольчик."],
+  "workshop/voice/ask-drop.mp3": ["Лей в+оду."],
+  "workshop/voice/ask-roll.mp3": ["Покат+и м+ячик."],
+  "workshop/voice/roll.mp3": ["Мяч к+атится!"],
+  "assets/voice/word-6.mp3": ["Мяч.", 1.15, "Мяч к+атится."],
+  "assets/voice/word-8.mp3": ["Ч+ашка.", 1.15, "Ч+ашка сто+ит."],
+  "assets/words/voice/count-1.mp3": ["Од+ин.", 0.22, "Од+ин м+ячик."],
+  "assets/words/voice/count-2.mp3": ["Два.", 0.22, "Два м+ячика."],
+  "assets/words/voice/count-3.mp3": ["Три.", 0.22, "Три м+ячика."],
+  "assets/words/voice/count-4.mp3": ["Чет+ыре.", 0.22, "Чет+ыре м+ячика."],
+  "assets/words/voice/count-5.mp3": ["Пять.", 0.22, "Пять м+ячиков."]
+}

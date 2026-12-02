@@ -1,4 +1,4 @@
-import { sections, games, names, parts, picture, sizes, sizeNames } from "./lessons.js?v=13";
+import { sections, games, names, parts, picture, sizes, sizeNames } from "./lessons.js?v=14";
 
 const img = (id, css = "") => '<img class="' + css + '" src="' + picture(id) + '" alt="" draggable="false">';
 const action = (id, label, css = "secondary", extra = "") =>

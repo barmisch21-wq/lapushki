@@ -18,7 +18,7 @@ const Curriculum = (function () {
     train: item("Паров+оз", "Гд+е паров+оз?", "@train", null, "train"),
     girl: item("Д+евочка", "Гд+е д+евочка?", "girl", "words/girl"),
     boy: item("М+альчик", "Гд+е м+альчик?", "boy", "words/boy"),
-    head: item("Голов+а", "Покаж+и голов+у.", "@head", "words/head"),
+    head: item("Голов+а", "Покаж+и г+олову.", "@head", "words/head"),
     eye: item("Гл+аз", "Покаж+и гл+аз.", "@eye", "words/eye"),
     nose: item("Н+ос", "Покаж+и н+ос.", "@nose", "words/nose"),
     mouth: item("Р+от", "Покаж+и р+от.", "@mouth", "words/mouth"),

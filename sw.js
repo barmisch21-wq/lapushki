@@ -1,27 +1,27 @@
 "use strict";
 
-const cacheName = "lapushki-v13";
+const cacheName = "lapushki-v14";
 const milaPath = new URL("./3d/", self.location.href).pathname;
 const workshopPath = new URL("./workshop/", self.location.href).pathname;
 const shell = [
-  "./", "./index.html", "./style.css?v=13", "./game.js?v=13", "./manifest.webmanifest",
+  "./", "./index.html", "./style.css?v=13", "./game.js?v=14", "./manifest.webmanifest",
   "./first-words.css?v=13", "./first-words.js?v=13", "./catalog.css?v=13", "./catalog.js?v=13",
-  "./curriculum.js?v=13", "./transport-parts.js?v=9",
+  "./curriculum.js?v=14", "./transport-parts.js?v=9",
   "./assets/otter.jpg", "./assets/icon-180.png", "./assets/icon-192.png", "./assets/icon-512.png",
   "./assets/speech.png", "./assets/counting.png", "./assets/shapes.png", "./assets/memory.png",
   "./assets/celebration.mp3?v=3", "./3d/", "./touch.js?v=13"
 ];
-const workshop = ["./workshop/", "./workshop/style.css?v=13", "./workshop/workshop.js?v=13",
-  "./workshop/views.js?v=13", "./workshop/lessons.js?v=13"].concat(
+const workshop = ["./workshop/", "./workshop/style.css?v=13", "./workshop/workshop.js?v=14",
+  "./workshop/views.js?v=14", "./workshop/lessons.js?v=14"].concat(
   ["room", "bell", "can", "door", "kite", "boat", "flower"].map(function (id) { return "./workshop/art/" + id + ".webp"; }),
   ["ask-knock", "ask-bell", "ask-drop", "ask-bounce", "ask-give", "ask-roll", "ask-more", "give", "roll", "more",
     "size", "small", "big", "small-f", "big-f", "small-n", "big-n", "puzzle", "kite", "boat", "flower", "retry", "knock", "bell", "drop", "bounce"
-  ].map(function (id) { return "./workshop/voice/" + id + ".mp3"; })
+  ].map(function (id) { return "./workshop/voice/" + id + ".mp3?v=14"; })
 );
 const clips = [
   "word-0", "word-1", "word-2", "word-3", "word-4", "word-5", "word-6", "word-7", "word-8", "word-9", "counting",
   "circle", "triangle", "square", "diamond", "star", "memory", "correct", "retry", "pair", "finish"
-].map(function (clip) { return "./assets/voice/" + clip + ".mp3?v=2"; });
+].map(function (clip) { return "./assets/voice/" + clip + ".mp3?v=14"; });
 
 const wordsPictures = [
   "map-six.jpg", "road.jpg", "nursery.jpg", "meadow.jpg", "woodland.jpg", "playroom.jpg", "number-garden.jpg",
@@ -41,7 +41,7 @@ const wordsVoice = [
   "sort-0", "sort-1", "sort-2", "more", "try-again", "fox", "squirrel", "hedgehog", "owl", "play-ball", "truck", "teddy", "rings",
   "count-1", "count-2", "count-3", "count-4", "count-5", "number-1", "number-2", "number-3", "number-4", "number-5",
   "cargo-bed", "cab", "pipe", "hood", "track", "blade", "hull", "wheelhouse", "rail", "wing", "propeller", "tail", "boiler"
-].map(function (file) { return "./assets/words/voice/" + file + ".mp3?v=4"; });
+].map(function (file) { return "./assets/words/voice/" + file + ".mp3?v=14"; });
 
 const catalogAssets = [
   "bear.webp", "beaver.webp", "boat.webp", "bulldozer.webp", "bus.webp", "butterfly.webp", "cat.webp",
@@ -64,7 +64,7 @@ const catalogAssets = [
   "feed-apple", "feed-cup", "feed-pillow", "fish", "frog", "goat", "goose", "hare", "lemon", "moose", "pig",
   "pillow", "plane", "raccoon", "red-bubble", "same", "sort-basket", "sort-garage", "sort-table", "square",
   "star", "tractor", "train", "triangle", "truck", "turtle", "wolf", "woodpecker", "yellow-bubble"
-].map(function (file) { return "./assets/catalog/voice/" + file + ".mp3?v=13"; }));
+].map(function (file) { return "./assets/catalog/voice/" + file + ".mp3?v=14"; }));
 
 async function cacheFiles(cache, files) {
   for (let first = 0; first < files.length; first += 16) {

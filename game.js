@@ -106,7 +106,7 @@ function stopVoice() {
 }
 
 function speak(id, text) {
-  playAudio("./assets/voice/" + id + ".mp3?v=2", function () { speakWithDevice(text); });
+  playAudio("./assets/voice/" + id + ".mp3?v=14", function () { speakWithDevice(text); });
 }
 
 function speakFirstWord(id, text) {
@@ -116,13 +116,13 @@ function speakFirstWord(id, text) {
     speakCatalog(id, text);
     return;
   }
-  playAudio(FirstWords.base + "voice/" + id + ".mp3?v=4", function () { speakWithDevice(text); });
+  playAudio(FirstWords.base + "voice/" + id + ".mp3?v=14", function () { speakWithDevice(text); });
 }
 
 function speakCatalog(id, text) {
   if (id.startsWith("words/")) return speakFirstWord(id.slice(6), text);
   if (id.startsWith("old/")) return speak(id.slice(4), text);
-  const file = id === "final-applause" ? "./assets/celebration.mp3?v=3" : "./assets/catalog/voice/" + id + ".mp3?v=13";
+  const file = id === "final-applause" ? "./assets/celebration.mp3?v=3" : "./assets/catalog/voice/" + id + ".mp3?v=14";
   playAudio(file, function () { speakWithDevice(text); });
 }
 

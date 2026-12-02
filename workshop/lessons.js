@@ -23,7 +23,7 @@ export const games = {
     section:"speech", title:"Слова в деле", description:"Дай, кати, попроси ещё.", art:"otter", theme:"rose",
     rounds:[
       {id:"give", prompt:"Дай выдре яблоко.", answer:"apple", choices:["apple","ball"], result:"На, яблоко!"},
-      {id:"roll", prompt:"Кати мяч.", answer:"ball", choices:["teddy","ball"], result:"Мяч катится!"},
+      {id:"roll", prompt:"Покати мячик.", answer:"ball", choices:["teddy","ball"], result:"Мяч катится!"},
       {id:"more", prompt:"Ещё пузырей?", answer:"more", choices:["more"], result:"Ещё пузырей!"},
     ],
   },
